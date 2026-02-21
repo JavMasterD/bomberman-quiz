@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة القنبلة التعليمية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>لعبة القنبلة التعليمية</h1>
+        
+        <!-- Game Mode Selection -->
+        <div class="mode-selection" id="modeSelection">
+            <h2>اختر وضع اللعب</h2>
+            <div class="mode-buttons">
+                <button onclick="startGameMode('pvp')">لاعب ضد لاعب</button>
+                <button onclick="startGameMode('pvc')">لاعب ضد كمبيوتر</button>
+            </div>
+        </div>
+
+        <!-- Game Info (Hidden initially) -->
+        <div class="game-info" id="gameInfo" style="display: none;">
+            <div class="player-info">
+                <div class="player" id="player1">
+                    <span>اللاعب 1</span>
+                    <span class="score">النقاط: <span id="score1">0</span></span>
+                    <span class="lives">الأرواح: <span id="lives1">3</span></span>
+                </div>
+                <div class="player" id="player2">
+                    <span id="player2Name">اللاعب 2</span>
+                    <span class="score">النقاط: <span id="score2">0</span></span>
+                    <span class="lives">الأرواح: <span id="lives2">3</span></span>
+                </div>
+            </div>
+            <div class="current-turn">الدور: <span id="currentPlayer">اللاعب 1</span></div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- Game board will be generated here -->
+        </div>
+
+        <div class="quiz-modal" id="quizModal">
+            <div class="quiz-content">
+                <h3>أجب على السؤال لإلقاء القنبلة!</h3>
+                <div class="question" id="questionText"></div>
+                <div class="answers" id="answersContainer"></div>
+            </div>
+        </div>
+
+        <div class="win-modal" id="winModal" style="display: none;">
+            <div class="win-content">
+                <div class="confetti" id="confetti"></div>
+                <h2 id="winTitle">🎉 مبروك!</h2>
+                <div class="win-text" id="winText"></div>
+                <div class="win-actions">
+                    <button onclick="restartSameMode()">لعب مرة أخرى</button>
+                    <button onclick="resetGame()">اختيار وضع اللعب</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-message" id="gameMessage"></div>
+
+        <div class="controls" id="gameControls" style="display: none;">
+            <button onclick="showQuiz()">وضع قنبلة</button>
+            <button onclick="startBonusQuiz('gift')">سؤال هدية 🎁</button>
+            <button onclick="startBonusQuiz('boost')">تعزيز نقاط ✨</button>
+            <button onclick="resetGame()">إعادة تعيين</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
